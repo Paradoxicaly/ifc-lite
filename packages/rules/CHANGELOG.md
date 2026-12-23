@@ -1,5 +1,14 @@
 # @ifc-lite/rules
 
+## 0.8.20
+
+### Patch Changes
+
+- Updated dependencies [[`6c895bc`](https://github.com/LTplus-AG/ifc-lite/commit/6c895bcc2fe2f4e817d0d2f389a3c417dc5002de), [`72406e2`](https://github.com/LTplus-AG/ifc-lite/commit/72406e20ced15ef280a66a0f99b562ca656c6237), [`c7e8937`](https://github.com/LTplus-AG/ifc-lite/commit/c7e8937f3d954f5d0f9db2a9b6603bf7fb7e9eb0)]:
+  - @ifc-lite/data@7.4.2
+  - @ifc-lite/mutations@5.4.0
+  - @ifc-lite/ids@5.0.3
+
 ## 0.8.19
 
 ### Patch Changes

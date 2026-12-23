@@ -1,5 +1,32 @@
 # @ifc-lite/create
 
+## 9.0.0
+
+### Major Changes
+
+- [#14780](https://github.com/LTplus-AG/ifc-lite/pull/14780) [`0709363`](https://github.com/LTplus-AG/ifc-lite/commit/0709363622ed58c60469de554cf2586c5e3680eb) Thanks [@louistrue](https://github.com/louistrue)! - Write text under a numeric property type as a number when creating IFC files.
+  
+  `addIfcPropertySet` and `ifc-lite create --pset` wrote the text `"12.5"` declared as `IfcReal` as `IFCREAL('12.5')`, which is not valid IFC. It is now `IFCREAL(12.5)`, blank text is written as no value (`$`), and any other text, a fraction such as `"2.5"` under `IfcInteger` included, is refused with an error that names the property and its type. A whole number given as text keeps every digit under an integer type, and also under `IfcCountMeasure` and `IfcNumericMeasure`. A refused value leaves nothing of its property set in the file. A number under another integer type than `IfcInteger`, for example `IfcPositiveInteger`, is now written without a decimal point. Very small property values, given as text or as a number, are no longer written as zero: `1e-11` was written as `IFCREAL(0.0)` and is now `IFCREAL(1.E-11)`.
+  
+  Breaking is the refusal: under a numeric type, text that is no number now throws. Under an integer type, so do text with a fraction, NaN (real types refused it already), and numbers or text with an exponent from 1e21; a whole number written out in plain digits may be longer. `ifc-lite create --pset` then ends with exit code 1 and writes no file.
+
+### Patch Changes
+
+- [#14713](https://github.com/LTplus-AG/ifc-lite/pull/14713) [`c60805f`](https://github.com/LTplus-AG/ifc-lite/commit/c60805f608389bcb040bac2029cb7afd0cc7fd6e) Thanks [@louistrue](https://github.com/louistrue)! - Copying or splitting an element no longer fails when a set was detached by its GlobalId and another set with the same name has taken over that GlobalId since.
+
+- [#14693](https://github.com/LTplus-AG/ifc-lite/pull/14693) [`a8a673c`](https://github.com/LTplus-AG/ifc-lite/commit/a8a673cb53dd0650ff84532d005e98ad7e90729b) Thanks [@louistrue](https://github.com/louistrue)! - A copied, mirrored or split element or room that shares several property sets through one `IfcRelDefinesByProperties` now saves them as `IFCPROPERTYSETDEFINITIONSET((#a,#b))` in IFC4 and IFC4X3. Before, STEP export wrote the bare list `(#a,#b)`, which the schema does not allow and strict readers reject. This holds for every such relation created or edited in a session, whichever form the opened file used.
+  
+  STEP export to IFC2X3, which has no such list, now writes one relation per set. Before, converting an IFC4 file dropped the sets of a typed list and left a bare one in place.
+  
+  A rewritten relation that repeats a set now names it once, and one that comes down to a single set names it as a plain reference.
+  
+  Saving an opened file again and `serializeSubset` now keep its `IfcRelDefinesByProperties` in the order the file has them. Both sorted them by number before, so a relation that an earlier save split could change places with a later one, and the next edit by name would reach the wrong one of two sets with the same name.
+- Updated dependencies [[`6c895bc`](https://github.com/LTplus-AG/ifc-lite/commit/6c895bcc2fe2f4e817d0d2f389a3c417dc5002de), [`b851dac`](https://github.com/LTplus-AG/ifc-lite/commit/b851dac810a39147b296e44e4494057799ebd0b1), [`72406e2`](https://github.com/LTplus-AG/ifc-lite/commit/72406e20ced15ef280a66a0f99b562ca656c6237), [`c7e8937`](https://github.com/LTplus-AG/ifc-lite/commit/c7e8937f3d954f5d0f9db2a9b6603bf7fb7e9eb0), [`a8a673c`](https://github.com/LTplus-AG/ifc-lite/commit/a8a673cb53dd0650ff84532d005e98ad7e90729b)]:
+  - @ifc-lite/data@7.4.2
+  - @ifc-lite/geometry@12.0.1
+  - @ifc-lite/mutations@5.4.0
+  - @ifc-lite/export@10.0.1
+
 ## 8.0.0
 
 ### Major Changes

@@ -1,5 +1,21 @@
 # @ifc-lite/mutations
 
+## 5.4.0
+
+### Minor Changes
+
+- [#14810](https://github.com/LTplus-AG/ifc-lite/pull/14810) [`72406e2`](https://github.com/LTplus-AG/ifc-lite/commit/72406e20ced15ef280a66a0f99b562ca656c6237) Thanks [@louistrue](https://github.com/louistrue)! - New: `overlayRestoreCount(view)` tells how often `restoreOverlay` has replaced the edits of a view. Restored edits keep their mutation ids, so an app that notes something per id, for example that an edit was undone, can drop those notes when the count changes. The restore can't do that itself, because the app keeps the notes.
+
+### Patch Changes
+
+- [#14761](https://github.com/LTplus-AG/ifc-lite/pull/14761) [`c7e8937`](https://github.com/LTplus-AG/ifc-lite/commit/c7e8937f3d954f5d0f9db2a9b6603bf7fb7e9eb0) Thanks [@louistrue](https://github.com/louistrue)! - A restored record now returns to its exact old position, also when the added records are not in id order and one of its old neighbours is still deleted. This also holds after a saved overlay state is opened again, and after two views are merged. Saved states get an optional `creationPositions` list, written only when a position differs from the express id. Older saved states still open, and older versions ignore the list and drop it when they save the state.
+  
+  Adding a record that the view does not know with `restoreNewEntity` can now use up one more express id, so the next created record skips a number. This happens when the view cannot tell from the id alone that the record belongs last. That includes adding back records after undoing the compound edit that created them, also in their original order: each of them uses up one id. Putting a record back after a `clear()` inside the same compound edit uses up one id too. Undoing or redoing a single creation or deletion uses up none.
+  
+  `clear()` inside a compound edit no longer hands out the ids of the records it removed. Undoing the edit brings those records back, and before this change two records could get the same id. A record created after such a `clear()` therefore gets a higher id than before. A `clear()` outside a compound edit still starts at the lowest free id.
+- Updated dependencies [[`6c895bc`](https://github.com/LTplus-AG/ifc-lite/commit/6c895bcc2fe2f4e817d0d2f389a3c417dc5002de)]:
+  - @ifc-lite/data@7.4.2
+
 ## 5.3.0
 
 ### Minor Changes

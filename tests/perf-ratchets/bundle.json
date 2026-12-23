@@ -7,15 +7,15 @@
       "metric": "raw-bytes",
       "unit": "bytes",
       "description": "raw size of packages/wasm/pkg/ifc-lite_bg.wasm, the single-thread engine bundle; its brotli size is reported, not gated",
-      "ceiling": 5354646,
+      "ceiling": 5303847,
       "headroom": 0.01,
       "tolerance": {
         "kind": "relative",
         "value": 0.001
       },
       "provenance": {
-        "commit": "cbfe45be89e98e43999725e90d5267a32cb94abd",
-        "measuredAt": "2026-12-15T22:30:34.323Z"
+        "commit": "e1675148569ae8d6ceb536ccae5193215bf92b73",
+        "measuredAt": "2026-12-23T09:32:42.124Z"
       }
     },
     {
@@ -38,14 +38,14 @@
       "metric": "raw-bytes",
       "unit": "bytes",
       "description": "summed raw size of every JS file dist/index.html loads eagerly: the module <script src> plus <link rel=modulepreload>",
-      "ceiling": 5370812,
+      "ceiling": 5254416,
       "tolerance": {
         "kind": "relative",
         "value": 0.001
       },
       "provenance": {
-        "commit": "cbfe45be89e98e43999725e90d5267a32cb94abd",
-        "measuredAt": "2026-12-15T22:30:34.323Z"
+        "commit": "e1675148569ae8d6ceb536ccae5193215bf92b73",
+        "measuredAt": "2026-12-23T09:32:42.124Z"
       }
     },
     {
